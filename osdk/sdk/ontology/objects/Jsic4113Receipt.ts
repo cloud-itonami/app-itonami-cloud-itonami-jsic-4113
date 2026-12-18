@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AnimationCut } from './AnimationCut.js';
-import type { RightsRecord } from './RightsRecord.js';
-import type { DeliveryManifest } from './DeliveryManifest.js';
-import type { ProductionGovernor } from './ProductionGovernor.js';
+import type { Jsic4113SchemeEntry } from './Jsic4113SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionProject {
+export namespace Jsic4113Receipt {
   export type PropertyKeys =
-    | 'budgetYen'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jsicCode'
-    | 'projectName'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly cuts: AnimationCut.ObjectSet;
-    readonly deliveryManifests: DeliveryManifest.ObjectSet;
-    readonly governingEntity: $SingleLinkAccessor<ProductionGovernor>;
-    readonly rightsRecords: RightsRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Jsic4113SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetYen'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly budgetYen: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,12 +58,6 @@ export namespace ProductionProject {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,21 +70,39 @@ export namespace ProductionProject {
     /**
      *   property status: active
      *
-     *   display name: 'JsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jsicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProjectName'
+     *   display name: 'ReceiptId'
      */
-    readonly projectName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,38 +115,44 @@ export namespace ProductionProject {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionProject, ProductionProject.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Jsic4113Receipt, Jsic4113Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionProject.Props = keyof ProductionProject.Props,
-  > = $Osdk.Instance<ProductionProject, OPTIONS, K>;
+    K extends keyof Jsic4113Receipt.Props = keyof Jsic4113Receipt.Props,
+  > = $Osdk.Instance<Jsic4113Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionProject.Props = keyof ProductionProject.Props,
+    K extends keyof Jsic4113Receipt.Props = keyof Jsic4113Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionProject extends $ObjectTypeDefinition {
+export interface Jsic4113Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionProject';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Jsic4113Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionProject.ObjectSet;
-    props: ProductionProject.Props;
-    linksType: ProductionProject.Links;
-    strictProps: ProductionProject.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProductionProject';
-    description: 'A single animation production project tracked end-to-end from planning through delivery, owned by the studio.';
-    displayName: 'Production Project';
+    objectSet: Jsic4113Receipt.ObjectSet;
+    props: Jsic4113Receipt.Props;
+    linksType: Jsic4113Receipt.Links;
+    strictProps: Jsic4113Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Jsic4113Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for JSIC-4113.';
+    displayName: 'JSIC-4113 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -145,27 +160,24 @@ export interface ProductionProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      cuts: $ObjectMetadata.Link<AnimationCut, true>;
-      deliveryManifests: $ObjectMetadata.Link<DeliveryManifest, true>;
-      governingEntity: $ObjectMetadata.Link<ProductionGovernor, false>;
-      rightsRecords: $ObjectMetadata.Link<RightsRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Jsic4113SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetYen'
+       *   display name: 'CanonicalTargetId'
        */
-      budgetYen: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,12 +193,6 @@ export interface ProductionProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -199,21 +205,39 @@ export interface ProductionProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      jsicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProjectName'
+       *   display name: 'ReceiptId'
        */
-      projectName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,22 +250,28 @@ export interface ProductionProject extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionProject';
+    rid: 'ri.Jsic4113Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionProject = {
+export const Jsic4113Receipt = {
   type: 'object',
-  apiName: 'ProductionProject',
+  apiName: 'Jsic4113Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionProject',
+    rid: 'ri.Jsic4113Receipt',
   },
-} satisfies ProductionProject & { internalDoNotUseMetadata: { rid: string } } as ProductionProject;
+} satisfies Jsic4113Receipt & { internalDoNotUseMetadata: { rid: string } } as Jsic4113Receipt;

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionProject } from './ProductionProject.js';
+import type { Jsic4113ConceptNode } from './Jsic4113ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionGovernor {
+export namespace Jsic4113CrosswalkEdge {
   export type PropertyKeys =
-    | 'auditLedgerEnabled'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorName'
-    | 'lastAuditAt'
-    | 'qualityGateThreshold'
-    | 'roboticsEnabled'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly overseenProjects: ProductionProject.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Jsic4113ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditLedgerEnabled'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditLedgerEnabled: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace ProductionGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace ProductionGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorName'
+     *   display name: 'MappingRelation'
      */
-    readonly governorName: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastAuditAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastAuditAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualityGateThreshold'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly qualityGateThreshold: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoboticsEnabled'
+     *   display name: 'TargetConceptCode'
      */
-    readonly roboticsEnabled: $PropType['boolean'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ProductionGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionGovernor, ProductionGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Jsic4113CrosswalkEdge, Jsic4113CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionGovernor.Props = keyof ProductionGovernor.Props,
-  > = $Osdk.Instance<ProductionGovernor, OPTIONS, K>;
+    K extends keyof Jsic4113CrosswalkEdge.Props = keyof Jsic4113CrosswalkEdge.Props,
+  > = $Osdk.Instance<Jsic4113CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionGovernor.Props = keyof ProductionGovernor.Props,
+    K extends keyof Jsic4113CrosswalkEdge.Props = keyof Jsic4113CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionGovernor extends $ObjectTypeDefinition {
+export interface Jsic4113CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionGovernor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Jsic4113CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionGovernor.ObjectSet;
-    props: ProductionGovernor.Props;
-    linksType: ProductionGovernor.Links;
-    strictProps: ProductionGovernor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProductionGovernor';
-    description: 'The governance entity that enforces production rules, quality gates, and audit-ledger compliance for the studio.';
-    displayName: 'Production Governor';
+    objectSet: Jsic4113CrosswalkEdge.ObjectSet;
+    props: Jsic4113CrosswalkEdge.Props;
+    linksType: Jsic4113CrosswalkEdge.Links;
+    strictProps: Jsic4113CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Jsic4113CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting JSIC-4113 concepts to external registries.';
+    displayName: 'JSIC-4113 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface ProductionGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      overseenProjects: $ObjectMetadata.Link<ProductionProject, true>;
+      sourceConcept: $ObjectMetadata.Link<Jsic4113ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditLedgerEnabled'
+       *   display name: 'CanonicalTargetId'
        */
-      auditLedgerEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface ProductionGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface ProductionGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorName'
+       *   display name: 'MappingRelation'
        */
-      governorName: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastAuditAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastAuditAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityGateThreshold'
+       *   display name: 'RepositoryAnchorId'
        */
-      qualityGateThreshold: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoboticsEnabled'
+       *   display name: 'TargetConceptCode'
        */
-      roboticsEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ProductionGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionGovernor';
+    rid: 'ri.Jsic4113CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionGovernor = {
+export const Jsic4113CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProductionGovernor',
+  apiName: 'Jsic4113CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionGovernor',
+    rid: 'ri.Jsic4113CrosswalkEdge',
   },
-} satisfies ProductionGovernor & { internalDoNotUseMetadata: { rid: string } } as ProductionGovernor;
+} satisfies Jsic4113CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Jsic4113CrosswalkEdge;
